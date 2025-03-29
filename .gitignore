@@ -91,3 +91,6 @@ target/
 
 # Snakemake
 .snakemake/
+
+# Ruff
+.ruff_cache

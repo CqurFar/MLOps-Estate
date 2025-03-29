@@ -1,18 +1,16 @@
-import click
-import pandas as pd
-import joblib as jb
 from typing import List
 
-from sklearn.metrics import accuracy_score, precision_score, mean_absolute_error, mean_squared_error, make_scorer, confusion_matrix, recall_score, roc_auc_score
+import click
 import lightgbm as lgb
-
+import pandas as pd
+from sklearn.metrics import mean_absolute_error, mean_squared_error
 
 
 @click.command()
-@click.argument("input_paths", type=click.Path(exists=True), nargs=3)
-@click.argument("model_path", type=click.Path())
-@click.argument("output_path", type=click.Path())
-def evaluate(input_paths: List[str], model_path: str, output_path: str):
+@click.argument('input_paths', type=click.Path(exists=True), nargs=3)
+@click.argument('model_path', type=click.Path())
+@click.argument('output_path', type=click.Path())
+def evaluate(input_paths: List[str], model_path: str, output_path: str) -> None:
     train_df = pd.read_csv(input_paths[0])
     test_df = pd.read_csv(input_paths[1])
     oot_df = pd.read_csv(input_paths[2])
@@ -28,33 +26,31 @@ def evaluate(input_paths: List[str], model_path: str, output_path: str):
     y_train_pred = model.predict(x_train)
     y_test_pred = model.predict(x_holdout)
     y_oot_pred = model.predict(x_oot)
-    
+
     scores_dict = {
         'sample': [
             'train',
             'test',
-            'oot'
+            'oot',
         ],
         'mae': [
             mean_absolute_error(y_train, y_train_pred),
             mean_absolute_error(y_holdout, y_test_pred),
-            mean_absolute_error(y_oot, y_oot_pred)
-        ], 
+            mean_absolute_error(y_oot, y_oot_pred),
+        ],
         'rmse': [
             mean_squared_error(y_train, y_train_pred),
             mean_squared_error(y_holdout, y_test_pred),
-            mean_squared_error(y_oot, y_oot_pred)
-        ]
+            mean_squared_error(y_oot, y_oot_pred),
+        ],
     }
-    
+
     score = pd.DataFrame(
-            scores_dict,
-            index=['train', 'test', 'oot'],
-        )
+        scores_dict,
+        index=['train', 'test', 'oot'],
+    )
     score.to_csv(output_path, index=False)
 
 
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     evaluate()
-

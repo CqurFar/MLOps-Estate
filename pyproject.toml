@@ -1,0 +1,31 @@
+[tool.ruff]
+# Set the maximum line length to 120.
+line-length = 120
+# Exclude directories
+exclude = ["docs"]
+
+[tool.ruff.lint]
+# Enable linter rules.
+select = [
+    "A", # prevent python builtins shadowing
+    "B", # bugbear
+    "E", # pyflakes
+    "F", # pycodestyle errors
+    "W", # pycodestyle warnings
+    "I", # isort
+    "ANN", # type annotations
+    "COM", # trailing commas
+    "RUF", # ruff-specific rules
+]
+# Ignore some rules for compatibility with formatter.
+ignore = [
+    "W191", "E111", "E114", "E117", "D206", "D300", 
+    "Q000", "Q001", "Q002", "Q003", "COM812", "COM819",
+    "ISC001", "ISC002"
+]
+
+[tool.ruff.format]
+# Use single quotes for strings.
+quote-style = "single"
+# Enable reformatting of code snippets in docstrings.
+docstring-code-format = true

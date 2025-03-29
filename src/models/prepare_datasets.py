@@ -1,20 +1,32 @@
-import click
-import pandas as pd
 from typing import List
 
+import click
+import pandas as pd
 
-FEATURES = ['price', 'geo_lat', 'geo_lon', 'building_type', 'level', 'levels',
-            'area', 'kitchen_area', 'object_type', 'year', 'month',
-            'level_to_levels', 'area_to_rooms']
+FEATURES = [
+    'price',
+    'geo_lat',
+    'geo_lon',
+    'building_type',
+    'level',
+    'levels',
+    'area',
+    'kitchen_area',
+    'object_type',
+    'year',
+    'month',
+    'level_to_levels',
+    'area_to_rooms',
+]
 
 
 @click.command()
-@click.argument("input_filepath", type=click.Path(exists=True))
-@click.argument("output_file_paths", type=click.Path(), nargs=3)
-def prepare_datasets(input_filepath, output_file_paths: List[str]):
+@click.argument('input_filepath', type=click.Path(exists=True))
+@click.argument('output_file_paths', type=click.Path(), nargs=3)
+def prepare_datasets(input_filepath: str, output_file_paths: List[str]) -> None:
     df = pd.read_csv(input_filepath)
     df = df[FEATURES]
-    df = df.drop_duplicates(subset=['geo_lat', 'geo_lon', 'level', 'area'], keep="last")
+    df = df.drop_duplicates(subset=['geo_lat', 'geo_lon', 'level', 'area'], keep='last')
 
     # Out of time to check stability
     oot = df[(df['year'] >= 2021) & (df['month'] >= 3)].copy()
@@ -29,6 +41,5 @@ def prepare_datasets(input_filepath, output_file_paths: List[str]):
     oot.to_csv(output_file_paths[2], index=False)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     prepare_datasets()
-
