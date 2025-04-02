@@ -1,0 +1,62 @@
+stages:
+  select_region:
+    cmd: python src/data/select_region.py data/raw/all_v2.csv data/interim/data_regional.csv 2843
+    deps:
+      - data/raw/all_v2.csv
+      - src/data/select_region.py
+    outs:
+      - data/interim/data_regional.csv
+
+  clean_data:
+    cmd: python src/data/clean_data.py data/interim/data_regional.csv data/interim/data_cleaned.csv
+    deps:
+      - data/interim/data_regional.csv
+      - src/data/clean_data.py
+    outs:
+      - data/interim/data_cleaned.csv
+
+  add_features:
+    cmd: python src/features/add_features.py data/interim/data_cleaned.csv data/processed/data_featured.csv
+    deps:
+      - data/interim/data_cleaned.csv
+      - src/features/add_features.py
+    outs:
+      - data/processed/data_featured.csv
+
+  prepare_datasets:
+    cmd: python src/models/prepare_datasets.py data/processed/data_featured.csv data/processed/train.csv data/processed/test.csv data/processed/oot.csv
+    deps:
+      - data/processed/data_featured.csv
+      - src/models/prepare_datasets.py
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - data/processed/oot.csv
+
+  parameters_tuning:
+    cmd: python src/models/parameters_tuning.py data/processed/train.csv models/best_params.yaml
+    deps:
+      - data/processed/train.csv
+    outs:
+      - models/best_params.yaml
+
+  train:
+    cmd: python src/models/train.py data/processed/train.csv data/processed/test.csv models/best_params.yaml models/model.txt
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - models/best_params.yaml
+      - src/models/train.py
+    outs:
+      - models/model.txt
+
+  evaluate:
+    cmd: python src/models/evaluate.py data/processed/train.csv data/processed/test.csv data/processed/oot.csv models/model.txt reports/scores.csv
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - data/processed/oot.csv
+      - src/models/evaluate.py
+      - models/model.txt
+    outs:
+      - reports/scores.csv
