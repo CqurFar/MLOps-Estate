@@ -1,0 +1,142 @@
+schema: '2.0'
+stages:
+  select_region:
+    cmd: python src/data/select_region.py data/raw/all_v2.csv data/interim/data_regional.csv
+      2843
+    deps:
+    - path: data/raw/all_v2.csv
+      hash: md5
+      md5: 00af12733984c983b49f412cef232a9f
+      size: 408179741
+    - path: src/data/select_region.py
+      hash: md5
+      md5: 1e8d9fb643f1c06829f53c0e1bac4826
+      size: 802
+    outs:
+    - path: data/interim/data_regional.csv
+      hash: md5
+      md5: 86fb3900032b434e7a09ea5cc2e8292e
+      size: 44354531
+  clean_data:
+    cmd: python src/data/clean_data.py data/interim/data_regional.csv data/interim/data_cleaned.csv
+    deps:
+    - path: data/interim/data_regional.csv
+      hash: md5
+      md5: 86fb3900032b434e7a09ea5cc2e8292e
+      size: 44354531
+    - path: src/data/clean_data.py
+      hash: md5
+      md5: 87c6ff2b0d83df1b58ac0588869bb666
+      size: 1745
+    outs:
+    - path: data/interim/data_cleaned.csv
+      hash: md5
+      md5: 47aa04b1500d32a111df53b81fdd7776
+      size: 37728200
+  add_features:
+    cmd: python src/features/add_features.py data/interim/data_cleaned.csv data/processed/data_featured.csv
+    deps:
+    - path: data/interim/data_cleaned.csv
+      hash: md5
+      md5: 47aa04b1500d32a111df53b81fdd7776
+      size: 37728200
+    - path: src/features/add_features.py
+      hash: md5
+      md5: b5be7f1317c9a8283958ab3ebe24b673
+      size: 930
+    outs:
+    - path: data/processed/data_featured.csv
+      hash: md5
+      md5: 77c2a06595c19d5fa5401e9444dc6fed
+      size: 46277022
+  prepare_datasets:
+    cmd: python src/models/prepare_datasets.py data/processed/data_featured.csv data/processed/train.csv
+      data/processed/test.csv data/processed/oot.csv
+    deps:
+    - path: data/processed/data_featured.csv
+      hash: md5
+      md5: 77c2a06595c19d5fa5401e9444dc6fed
+      size: 46277022
+    - path: src/models/prepare_datasets.py
+      hash: md5
+      md5: 550ace7272f23c70fc7464ba686c07ed
+      size: 1104
+    outs:
+    - path: data/processed/oot.csv
+      hash: md5
+      md5: a73f5a79343b3720ce78e2529e014302
+      size: 1929924
+    - path: data/processed/test.csv
+      hash: md5
+      md5: b095aad09a836565cef4848eb481fb2d
+      size: 6750784
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 38109f39f815b19ba9f945cedae2754c
+      size: 20245491
+  parameters_tuning:
+    cmd: python src/models/parameters_tuning.py data/processed/train.csv models/best_params.yaml
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 38109f39f815b19ba9f945cedae2754c
+      size: 20245491
+    outs:
+    - path: models/best_params.yaml
+      hash: md5
+      md5: a6642e9eb8858133040416e9378ad3d2
+      size: 251
+  train:
+    cmd: python src/models/train.py data/processed/train.csv data/processed/test.csv
+      models/best_params.yaml models/model.txt
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: b095aad09a836565cef4848eb481fb2d
+      size: 6750784
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 38109f39f815b19ba9f945cedae2754c
+      size: 20245491
+    - path: models/best_params.yaml
+      hash: md5
+      md5: a6642e9eb8858133040416e9378ad3d2
+      size: 251
+    - path: src/models/train.py
+      hash: md5
+      md5: 3b47a5d38aca7ebe2326f1fe997caa03
+      size: 1278
+    outs:
+    - path: models/model.txt
+      hash: md5
+      md5: 0124ff1efd88f8cba4c6c666ab59d4e8
+      size: 19040915
+  evaluate:
+    cmd: python src/models/evaluate.py data/processed/train.csv data/processed/test.csv
+      data/processed/oot.csv models/model.txt reports/scores.csv
+    deps:
+    - path: data/processed/oot.csv
+      hash: md5
+      md5: a73f5a79343b3720ce78e2529e014302
+      size: 1929924
+    - path: data/processed/test.csv
+      hash: md5
+      md5: b095aad09a836565cef4848eb481fb2d
+      size: 6750784
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 38109f39f815b19ba9f945cedae2754c
+      size: 20245491
+    - path: models/model.txt
+      hash: md5
+      md5: 0124ff1efd88f8cba4c6c666ab59d4e8
+      size: 19040915
+    - path: src/models/evaluate.py
+      hash: md5
+      md5: 3de88b731b326bae0072d1b04b46f86d
+      size: 1624
+    outs:
+    - path: reports/scores.csv
+      hash: md5
+      md5: 9b79f4d56873943b84d6ef5405568b14
+      size: 142
