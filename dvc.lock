@@ -81,11 +81,15 @@ stages:
       hash: md5
       md5: 38109f39f815b19ba9f945cedae2754c
       size: 20245491
+    - path: src/models/parameters_tuning.py
+      hash: md5
+      md5: 784543162e4573d8de9d6c8f7ba5990f
+      size: 1312
     outs:
     - path: models/best_params.yaml
       hash: md5
-      md5: a6642e9eb8858133040416e9378ad3d2
-      size: 251
+      md5: 86ff8fedac76337c7e7b63126a741693
+      size: 290
   train:
     cmd: python src/models/train.py data/processed/train.csv data/processed/test.csv
       models/best_params.yaml models/model.txt
@@ -100,8 +104,8 @@ stages:
       size: 20245491
     - path: models/best_params.yaml
       hash: md5
-      md5: a6642e9eb8858133040416e9378ad3d2
-      size: 251
+      md5: 86ff8fedac76337c7e7b63126a741693
+      size: 290
     - path: src/models/train.py
       hash: md5
       md5: 3b47a5d38aca7ebe2326f1fe997caa03
@@ -109,8 +113,8 @@ stages:
     outs:
     - path: models/model.txt
       hash: md5
-      md5: 0124ff1efd88f8cba4c6c666ab59d4e8
-      size: 19040915
+      md5: 9f8c4c47697ce0a1d3e25d76a3584a41
+      size: 14602104
   evaluate:
     cmd: python src/models/evaluate.py data/processed/train.csv data/processed/test.csv
       data/processed/oot.csv models/model.txt reports/scores.csv
@@ -129,14 +133,14 @@ stages:
       size: 20245491
     - path: models/model.txt
       hash: md5
-      md5: 0124ff1efd88f8cba4c6c666ab59d4e8
-      size: 19040915
+      md5: 9f8c4c47697ce0a1d3e25d76a3584a41
+      size: 14602104
     - path: src/models/evaluate.py
       hash: md5
-      md5: f2c23e0161b0b1121ab41be5d9b67f58
-      size: 2313
+      md5: 332f75cfc51c9cd9b93813c4b951f0b3
+      size: 2298
     outs:
     - path: reports/scores.csv
       hash: md5
-      md5: c25065a2f0b6433e07a217e68ab70fa8
-      size: 83
+      md5: 9b0a0bddeef0f90400a9d2398cabbe8d
+      size: 81

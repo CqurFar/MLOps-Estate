@@ -44,9 +44,9 @@ def parameters_tuning(input_path: str, output_path: str) -> None:
         params,
         lgb_train,
         nfold=3,
-        num_boost_round=1000,
+        num_boost_round=2000,
         callbacks=[early_stopping(100)],
-        time_budget=60 * 10,
+        time_budget=60 * 20,
     )
 
     tuner.run()

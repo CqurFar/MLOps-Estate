@@ -58,7 +58,7 @@ def evaluate(input_paths: List[str], model_path: str, output_path: str) -> None:
         mlflow.log_metrics(scores)
 
         # Set a tag that we can use to remind ourselves what this run was for
-        mlflow.set_tag('Baseline', 'LightGBM', 'Limited tuning')
+        mlflow.set_tag('LightGBM', 'Full tuning')
 
         # Infer the model signature
         signature = infer_signature(model_input=x_train, model_output=y_train_pred)
@@ -67,7 +67,7 @@ def evaluate(input_paths: List[str], model_path: str, output_path: str) -> None:
         mlflow.lightgbm.log_model(
             lgb_model=model,
             artifact_path='model',
-            registered_model_name='lgbm-baseline',
+            registered_model_name='lgbm-improved',
             signature=signature,
         )
 
