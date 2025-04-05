@@ -133,10 +133,10 @@ stages:
       size: 19040915
     - path: src/models/evaluate.py
       hash: md5
-      md5: 3de88b731b326bae0072d1b04b46f86d
-      size: 1624
+      md5: f2c23e0161b0b1121ab41be5d9b67f58
+      size: 2313
     outs:
     - path: reports/scores.csv
       hash: md5
-      md5: 9b79f4d56873943b84d6ef5405568b14
-      size: 142
+      md5: c25065a2f0b6433e07a217e68ab70fa8
+      size: 83
