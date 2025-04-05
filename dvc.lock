@@ -108,13 +108,13 @@ stages:
       size: 290
     - path: src/models/train.py
       hash: md5
-      md5: 3b47a5d38aca7ebe2326f1fe997caa03
+      md5: 7c3643b518bedffd9ee80f25abbc8cad
       size: 1278
     outs:
     - path: models/model.txt
       hash: md5
-      md5: 9f8c4c47697ce0a1d3e25d76a3584a41
-      size: 14602104
+      md5: a66841c587ec894c33ca7ce1205e40bc
+      size: 28662962
   evaluate:
     cmd: python src/models/evaluate.py data/processed/train.csv data/processed/test.csv
       data/processed/oot.csv models/model.txt reports/scores.csv
@@ -133,8 +133,8 @@ stages:
       size: 20245491
     - path: models/model.txt
       hash: md5
-      md5: 9f8c4c47697ce0a1d3e25d76a3584a41
-      size: 14602104
+      md5: a66841c587ec894c33ca7ce1205e40bc
+      size: 28662962
     - path: src/models/evaluate.py
       hash: md5
       md5: 332f75cfc51c9cd9b93813c4b951f0b3
@@ -142,5 +142,5 @@ stages:
     outs:
     - path: reports/scores.csv
       hash: md5
-      md5: 9b0a0bddeef0f90400a9d2398cabbe8d
+      md5: e97d13628ad1b56439314b536511592e
       size: 81

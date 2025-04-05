@@ -42,7 +42,7 @@ def train(input_paths: List[str], parameters_path: str, output_path: str) -> Non
     with open(parameters_path) as file:
         params = yaml.load(file, Loader=yaml.FullLoader)
 
-    gbm = lgb.train(params, lgb_train, num_boost_round=1000, valid_sets=lgb_eval, callbacks=[early_stopping(100)])
+    gbm = lgb.train(params, lgb_train, num_boost_round=2000, valid_sets=lgb_eval, callbacks=[early_stopping(100)])
     gbm.save_model(output_path)
 
 
