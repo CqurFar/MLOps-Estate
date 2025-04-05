@@ -37,6 +37,7 @@ stages:
     cmd: python src/models/parameters_tuning.py data/processed/train.csv models/best_params.yaml
     deps:
       - data/processed/train.csv
+      - src/models/parameters_tuning.py
     outs:
       - models/best_params.yaml
 
