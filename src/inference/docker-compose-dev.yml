@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  app:
+    image: $CI_REGISTRY/course6123513/mlops-real-estate/inference:$CI_COMMIT_SHA
+    container_name: inference
+    restart: always
+    ports:
+      - "8004:80"
+    environment:
+      - MLFLOW_TRACKING_URI=${MLFLOW_TRACKING_URI}
+      - MLFLOW_S3_ENDPOINT_URL=${MLFLOW_S3_ENDPOINT_URL}
