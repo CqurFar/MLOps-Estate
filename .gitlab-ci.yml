@@ -45,8 +45,6 @@ lint_job:
 
 docker_build:
   stage: build
-  tags:
-    - deploy
   # only:
   #   - main
   script:
@@ -56,8 +54,6 @@ docker_build:
 
 docker_deploy:
   stage: deploy
-  tags:
-    - deploy
   # only:
   #   - main
   variables:
