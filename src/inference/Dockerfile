@@ -1,4 +1,4 @@
-FROM python:3.11
+FROM python:3.11.5-slim-bullseye
 
 WORKDIR /inference
 
@@ -12,7 +12,6 @@ RUN --mount=type=cache,target=.cache/pip \
 
 # Copy the source code and .env into the container.
 COPY ./src/inference/app.py /inference
-COPY ./.env /inference
 
 # Run the application.
 CMD ["uvicorn", "inference:app", "--host", "0.0.0.0", "--port", "80"]

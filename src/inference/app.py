@@ -3,15 +3,11 @@ from typing import List, Self
 
 import mlflow
 import pandas as pd
-from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, UploadFile
 
 # from prometheus_fastapi_instrumentator import Instrumentator
 # from prometheus_client import Gauge
 
-
-# Load the environment variables from the .env file into the application
-load_dotenv()
 
 # Initialize the FastAPI application
 app = FastAPI()
@@ -64,7 +60,12 @@ async def create_upload_file(file: UploadFile) -> List:
         raise HTTPException(status_code=400, detail='Invalid file format. Only CSV Files accepted.')
 
 
-# Check if the environment variables for AWS access are available.
+# Check if the environment variables for AWS and MLflow are available.
 # If not, exit the program
-if os.getenv('AWS_ACCESS_KEY_ID') is None or os.getenv('AWS_SECRET_ACCESS_KEY') is None:
+if (
+    os.getenv('AWS_ACCESS_KEY_ID') is None
+    or os.getenv('AWS_SECRET_ACCESS_KEY') is None
+    or os.getenv('MLFLOW_TRACKING_URI') is None
+    or os.getenv('MLFLOW_S3_ENDPOINT_URL') is None
+):
     exit(1)
