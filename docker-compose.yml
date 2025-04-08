@@ -63,7 +63,7 @@ services:
       MLFLOW_S3_ENDPOINT_URL: ${MLFLOW_S3_ENDPOINT_URL}
     command: >
       bash -c "python3 -m pip install pip --upgrade &&
-      python3 -m pip install psycopg2-binary &&
+      python3 -m pip install psycopg2-binary==2.9.9 boto3==1.34.51 &&
       mlflow server --backend-store-uri postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db/${POSTGRES_DB} --default-artifact-root s3://${AWS_S3_BUCKET}/ --host 0.0.0.0 --workers 1"
 
 
