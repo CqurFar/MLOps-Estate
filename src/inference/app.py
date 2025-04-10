@@ -4,16 +4,13 @@ from typing import List, Self
 import mlflow
 import pandas as pd
 from fastapi import FastAPI, HTTPException, UploadFile
-
-# from prometheus_fastapi_instrumentator import Instrumentator
-# from prometheus_client import Gauge
-
+from prometheus_fastapi_instrumentator import Instrumentator
 
 # Initialize the FastAPI application
 app = FastAPI()
 
 # Initialize Prometheus endpoint
-# Instrumentator().instrument(app).expose(app)
+Instrumentator().instrument(app).expose(app)
 
 
 # Create a class to store the deployed model & use it for prediction
