@@ -10,4 +10,4 @@ scrape_configs:
   - job_name: 'fastapi'
     scrape_interval: 5s
     static_configs:
-    - targets: ['localhost:8004']
+    - targets: ['92.255.109.54:8004']
