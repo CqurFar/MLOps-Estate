@@ -50,7 +50,7 @@ infra_job:
     PROJECT_NAME: infrastructure
   script:
     - echo "Infrastructure starting"
-    - docker-compose -p $PROJECT_NAME -f docker-compose.yml up -d
+    - docker compose -p $PROJECT_NAME -f docker-compose.yml up -d
 
 docker_build:
   stage: build
