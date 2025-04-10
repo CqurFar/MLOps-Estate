@@ -46,11 +46,9 @@ lint_job:
 
 infra_job:
   stage: infra
-  variables:
-    PROJECT_NAME: infrastructure
   script:
     - echo "Infrastructure starting"
-    - docker compose -p $PROJECT_NAME -f docker-compose.yml up -d
+    - docker compose up -d
 
 docker_build:
   stage: build

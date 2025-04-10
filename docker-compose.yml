@@ -41,7 +41,7 @@ services:
       PGADMIN_DEFAULT_EMAIL: eduard.ignatev@outlook.com
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
     volumes:
-       - ./Docker/pgadmin/:/var/lib/pgadmin
+       - /root/docker/Docker/pgadmin/:/var/lib/pgadmin
     ports:
       - "5050:80"
     networks:
