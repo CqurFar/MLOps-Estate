@@ -1,0 +1,30 @@
+datasets:
+  real_estate:
+    column_mapping:
+      categorical_features:
+        - building_type
+        - object_type
+        - year
+        - month
+      numerical_features:
+        - geo_lat
+        - geo_lon
+        - level
+        - levels
+        - area
+        - kitchen_area
+        - level_to_levels
+        - area_to_rooms
+      target: price
+    data_format:
+      header: true
+      separator: ','
+    monitors:
+      - data_drift
+service:
+  calculation_period_sec: 2
+  min_reference_size: 30
+  moving_reference: false
+  datasets_path: datasets
+  use_reference: true
+  window_size: 5

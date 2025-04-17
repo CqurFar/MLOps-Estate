@@ -94,6 +94,17 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD}
       GF_USERS_ALLOW_SIGN_UP: ${GF_USERS_ALLOW_SIGN_UP}
 
+    evidently_service:
+      build:
+        context: .
+        dockerfile: ./src/evidently/Dockerfile
+      depends_on:
+        - grafana
+      volumes:
+        - ./data/evidently/datasets:/app/datasets/
+      ports:
+        - "8085:8085"
+
 
 volumes:
   minio-storage: {}  # Empty volume definition for MinIO data
