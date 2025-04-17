@@ -28,7 +28,7 @@ class Model:
     def predict(self: Self, data: Dict[str, Any]) -> float:
         """
         To use the loaded model to make predictions on the data
-        data: Pandas DataFrame to perform predictions
+        data: Dict from validated JSON to perform predictions
         """
         prediction = self.model.predict(data)
         return prediction
