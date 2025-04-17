@@ -106,7 +106,7 @@ class MonitoringService:
 
         self.metrics = {}
         self.next_run_time = {}
-        self.hash = hashlib.sha256(pd.util.hash_pandas_object(self.reference[self.datasets[0]]).values).hexdigest()
+        self.hash = hashlib.sha256(pd.util.hash_pandas_object(self.reference["real_estate"]).values).hexdigest()
         self.hash_metric = prometheus_client.Gauge("evidently:reference_dataset_hash", "", labelnames=["hash"])
 
     def iterate(self, dataset_name: str, new_rows: pd.DataFrame):
