@@ -54,8 +54,8 @@ infra_job:
 
 docker_build:
   stage: build
-  # only:
-  #   - main
+  only:
+    - main
   script:
     - echo $CI_COMMIT_SHA
     - docker build -f ./src/inference/Dockerfile -t $CI_REGISTRY/course6123513/mlops-real-estate/inference:$CI_COMMIT_SHA .
@@ -63,8 +63,8 @@ docker_build:
 
 docker_deploy:
   stage: deploy
-  # only:
-  #   - main
+  only:
+    - main
   variables:
     PROJECT_NAME: model-serving
   script:
