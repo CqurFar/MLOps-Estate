@@ -16,7 +16,6 @@ RUN --mount=type=cache,target=.cache/pip \
 
 # Copy the source code and .env into the container.
 COPY ./src/inference/app.py /inference
-COPY ./src/inference/schemas.py /inference
 
 # Run the application.
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "80"]
