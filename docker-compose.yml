@@ -75,8 +75,10 @@ services:
       - "9090:9090"
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
 
   grafana:
     container_name: grafana
@@ -89,7 +91,10 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - ./monitoring/datasource.yml:/etc/grafana/provisioning/datasource.yml
+      - ./monitoring/datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml
+      - ./monitoring/dashboard.yml:/etc/grafana/provisioning/dashboards/dashboard.yml
+      - ./monitoring/dashboards:/opt/grafana/dashboards
+      - grafana_data:/var/lib/grafana
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD}
       GF_USERS_ALLOW_SIGN_UP: ${GF_USERS_ALLOW_SIGN_UP}
@@ -111,6 +116,8 @@ services:
 volumes:
   minio-storage: {}  # Empty volume definition for MinIO data
   postgres: {}
+  prometheus_data: {}
+  grafana_data: {}
   evidently: {}
 
 networks:

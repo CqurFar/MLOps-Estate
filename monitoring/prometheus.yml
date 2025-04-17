@@ -11,3 +11,8 @@ scrape_configs:
     scrape_interval: 5s
     static_configs:
     - targets: ['92.255.109.54:8004']
+  
+  - job_name: 'evidently'
+    scrape_interval: 10s
+    static_configs:
+    - targets: [evidently:8085]
