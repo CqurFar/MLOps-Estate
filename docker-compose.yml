@@ -103,7 +103,7 @@ services:
     depends_on:
       - grafana
     volumes:
-      - ./data/evidently/datasets:/app/datasets/
+      - evidently:/app/datasets/
     ports:
       - "8085:8085"
 
@@ -111,6 +111,7 @@ services:
 volumes:
   minio-storage: {}  # Empty volume definition for MinIO data
   postgres: {}
+  evidently: {}
 
 networks:
   minio-network: {}  # Empty network definition for MinIO
