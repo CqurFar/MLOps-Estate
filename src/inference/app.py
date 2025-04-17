@@ -1,10 +1,11 @@
 import os
-from typing import List, Self
+from typing import Any, Dict, Self
 
 import mlflow
-import pandas as pd
-from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi import FastAPI
 from prometheus_fastapi_instrumentator import Instrumentator
+
+from .schemas import Apartment
 
 # Initialize the FastAPI application
 app = FastAPI()
@@ -24,13 +25,13 @@ class Model:
         # Load the model from Registry
         self.model = mlflow.pyfunc.load_model(f'models:/{model_name}@{alias}')
 
-    def predict(self: Self, data: pd.DataFrame) -> pd.DataFrame:
+    def predict(self: Self, data: Dict[str, Any]) -> float:
         """
         To use the loaded model to make predictions on the data
         data: Pandas DataFrame to perform predictions
         """
-        predictions = self.model.predict(data)
-        return predictions
+        prediction = self.model.predict(data)
+        return prediction
 
 
 # Fetch a model by alias from registry
@@ -39,22 +40,10 @@ model = Model('lgbm-improved', 'champion')
 
 # Create the POST endpoint with path '/invocations'
 @app.post('/invocations')
-async def create_upload_file(file: UploadFile) -> List:
-    # Handle the file only if it is a CSV
-    if file.filename.endswith('.csv'):
-        # Create a temporary file with the same name as the uploaded
-        # CSV file to load the data into a pandas Dataframe
-        with open(file.filename, 'wb') as f:
-            f.write(file.file.read())
-        data = pd.read_csv(file.filename)
-        os.remove(file.filename)
-        # Return a JSON object containing the model predictions
-        return list(model.predict(data))
-
-    else:
-        # Raise a HTTP 400 Exception, indicating Bad Request
-        # (you can learn more about HTTP response status codes here)
-        raise HTTPException(status_code=400, detail='Invalid file format. Only CSV Files accepted.')
+async def predict_apartment_price(item: Apartment) -> int:
+    item_dict = item.model_dump()
+    price_rub = model.predict(item_dict).astype(int)
+    return price_rub
 
 
 # Check if the environment variables for AWS and MLflow are available.
