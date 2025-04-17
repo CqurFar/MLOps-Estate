@@ -110,6 +110,8 @@ pathspec==0.12.1
 pillow==10.3.0
 plac==1.4.3
 platformdirs==3.11.0
+prometheus-fastapi-instrumentator==7.0.0
+prometheus_client==0.20.0
 prompt-toolkit==3.0.43
 protobuf==4.25.3
 psutil==5.9.8

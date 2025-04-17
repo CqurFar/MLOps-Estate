@@ -26,6 +26,7 @@ before_script:
 
 stages:
   - static-test
+  - infra
   - build
   - deploy
 
@@ -42,6 +43,14 @@ lint_job:
     - echo "Linter check starting"
     - ruff check # All lint check included, see pyproject.toml
     - echo "No lint issues found"
+
+infra_job:
+  stage: infra
+  variables:
+    PROJECT_NAME: docker
+  script:
+    - echo "Infrastructure starting"
+    - docker compose -p $PROJECT_NAME -f docker-compose.yml up -d
 
 docker_build:
   stage: build

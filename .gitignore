@@ -95,3 +95,6 @@ target/
 
 # Ruff
 .ruff_cache
+
+# Evidently reference datasets
+data/evidently
