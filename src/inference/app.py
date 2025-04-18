@@ -1,7 +1,10 @@
+import json
 import os
 from typing import Any, Dict, Self
 
 import mlflow
+import numpy as np
+import requests
 from fastapi import FastAPI
 from prometheus_fastapi_instrumentator import Instrumentator
 from pydantic import BaseModel, Field
@@ -60,11 +63,57 @@ class Model:
 model = Model('lgbm-improved', 'champion')
 
 
+# the encoder helps to convert NumPy types in source data to JSON-compatible types
+class NumpyEncoder(json.JSONEncoder):
+    def default(self, obj):  # noqa: ANN001, ANN101, ANN201
+        if isinstance(obj, np.void):
+            return None
+
+        if isinstance(obj, (np.generic, np.bool_)):
+            return obj.item()
+
+        if isinstance(obj, np.ndarray):
+            return obj.tolist()
+
+        return obj
+
+
+def send_data_row(data: Dict) -> None:
+    """
+    To send the data item to Evidently service
+    data: Data item with features and prediction
+    """
+    try:
+        response = requests.post(
+            url='http://92.255.109.54:8085/iterate/real_estate',
+            data=json.dumps([data], cls=NumpyEncoder),
+            headers={'content-type': 'application/json'},
+        )
+
+        if response.status_code == 200:
+            print('Success.')
+
+        else:
+            print(
+                f'Got an error code {response.status_code} for the data chunk. '
+                f'Reason: {response.reason}, error text: {response.text}'
+            )
+
+    except requests.exceptions.ConnectionError as error:
+        print(f'Cannot reach a metrics application, error: {error}, data: {data}')
+
+
 # Create the POST endpoint with path '/invocations'
 @app.post('/invocations')
 async def predict_apartment_price(item: Apartment) -> int:
     item_dict = item.model_dump()
     price_rub = model.predict(item_dict).astype(int)
+
+    # Send prediction with features to Evidently
+    prediction_dict = item_dict.copy()
+    prediction_dict['price'] = price_rub
+    send_data_row(prediction_dict)
+
     return price_rub
 
 
