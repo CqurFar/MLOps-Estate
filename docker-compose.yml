@@ -113,11 +113,14 @@ services:
       - "8085:8085"
 
   locust:
+    container_name: locust
     image: locustio/locust
+    restart: unless-stopped
     ports:
      - "8089:8089"
     volumes:
-      - ./src/load_test:/mnt/locust
+      - ./src/load_test/locustfile.py:/mnt/locust/locustfile.py
+      - ./src/load_test/load_test_data.csv:/mnt/locust/load_test_data.csv
     command: >
       bash -c "pip install pandas==2.2.1 &&
       locust -f /mnt/locust/locustfile.py --host http://92.255.109.54:8004"
