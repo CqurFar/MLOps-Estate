@@ -1,0 +1,43 @@
+from locust import HttpUser, task
+import pandas as pd
+import random
+
+
+feature_columns = [
+    'geo_lat',
+    'geo_lon',
+    'building_type',
+    'level',
+    'levels',
+    'area',
+    'kitchen_area',
+    'object_type',
+    'year',
+    'month',
+    'level_to_levels',
+    'area_to_rooms',
+]
+
+
+dataset = (
+    pd.read_csv(
+        'load_test_data.csv',
+        delimiter=',',
+        usecols=feature_columns,
+    )
+    .to_dict(orient='records')
+)
+
+
+class ApartmentUser(HttpUser):
+    @task(10)
+    def prediction(self):
+        record = random.choice(dataset).copy()
+        self.client.post('/predict', json=record)
+
+    @task(1)
+    def prediction_bad_value(self):
+        record = random.choice(dataset).copy()
+        corrupt_key = random.choice(list(record.keys()))
+        record[corrupt_key] = random.uniform(0, 100)
+        self.client.post('/predict', json=record)

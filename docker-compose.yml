@@ -112,6 +112,15 @@ services:
     ports:
       - "8085:8085"
 
+  locust:
+    image: locustio/locust
+    ports:
+     - "8089:8089"
+    volumes:
+      - ./src/load_test:/mnt/locust
+    command: >
+      bash -c "pip install pandas==2.2.1 &&
+      locust -f /mnt/locust/locustfile.py --host http://92.255.109.54:8004"
 
 volumes:
   minio-storage: {}  # Empty volume definition for MinIO data
