@@ -107,7 +107,7 @@ def send_data_row(data: Dict) -> None:
 @app.post('/invocations')
 async def predict_apartment_price(item: Apartment) -> int:
     item_dict = item.model_dump()
-    price_rub = model.predict(item_dict).astype(int)
+    price_rub = int(model.predict(item_dict)[0])
 
     # Send prediction with features to Evidently
     prediction_dict = item_dict.copy()

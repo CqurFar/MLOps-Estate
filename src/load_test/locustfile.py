@@ -30,7 +30,7 @@ dataset = (
 
 
 class ApartmentUser(HttpUser):
-    wait_time = between(1, 5)
+    wait_time = between(0.5, 5)
 
     @task(10)
     def prediction(self):
