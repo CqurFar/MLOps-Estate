@@ -122,7 +122,7 @@ services:
      - "8089:8089"
     volumes:
       - ./src/load_test:/mnt/locust
-    command: -f /mnt/locust/locustfile.py --host http://92.255.109.54:8004"
+    command: -f /mnt/locust/locustfile.py --host http://92.255.109.54:8004
 
 volumes:
   minio-storage: {}  # Empty volume definition for MinIO data
