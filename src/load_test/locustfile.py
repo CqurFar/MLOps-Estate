@@ -21,7 +21,7 @@ feature_columns = [
 
 dataset = (
     pd.read_csv(
-        'load_test_data.csv',
+        '/mnt/locust/load_test_data.csv',
         delimiter=',',
         usecols=feature_columns,
     )
