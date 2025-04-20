@@ -229,6 +229,7 @@ def iterate(dataset: str):
     if SERVICE is None:
         return "Internal Server Error: service not found", 500
 
+    logging.info(f'ITEM JSON={item}')
     SERVICE.iterate(dataset_name=dataset, new_rows=pd.DataFrame([item]))
     return "ok"
 
