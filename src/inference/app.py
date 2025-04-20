@@ -86,7 +86,7 @@ def send_data_row(data: Dict) -> None:
     try:
         response = requests.post(
             url='http://92.255.109.54:8085/iterate/real_estate',
-            data=json.dumps([data], cls=NumpyEncoder),
+            data=json.dumps(data, cls=NumpyEncoder),
             headers={'content-type': 'application/json'},
         )
 
