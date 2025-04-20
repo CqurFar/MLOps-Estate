@@ -2,7 +2,7 @@
 # Set the maximum line length to 120.
 line-length = 120
 # Exclude directories
-exclude = ["docs", "src/evidently"]
+exclude = ["docs", "src/evidently", "src/load_test"]
 
 [tool.ruff.lint]
 # Enable linter rules.

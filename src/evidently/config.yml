@@ -15,7 +15,7 @@ datasets:
         - kitchen_area
         - level_to_levels
         - area_to_rooms
-      target: price
+      prediction: price
     data_format:
       header: true
       separator: ','
