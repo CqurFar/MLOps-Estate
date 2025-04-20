@@ -114,16 +114,15 @@ services:
 
   locust:
     container_name: locust
-    image: locustio/locust
+    build:
+      context: .
+      dockerfile: ./src/load_test/Dockerfile
     restart: unless-stopped
     ports:
      - "8089:8089"
     volumes:
-      - ./src/load_test/locustfile.py:/mnt/locust/locustfile.py
-      - ./src/load_test/load_test_data.csv:/mnt/locust/load_test_data.csv
-    command: >
-      bash -c "pip install pandas==2.2.1 &&
-      locust -f /mnt/locust/locustfile.py --host http://92.255.109.54:8004"
+      - ./src/load_test:/mnt/locust
+    command: -f /mnt/locust/locustfile.py --host http://92.255.109.54:8004"
 
 volumes:
   minio-storage: {}  # Empty volume definition for MinIO data

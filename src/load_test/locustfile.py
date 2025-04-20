@@ -1,4 +1,4 @@
-from locust import HttpUser, task
+from locust import HttpUser, task, between
 import pandas as pd
 import random
 
@@ -30,14 +30,16 @@ dataset = (
 
 
 class ApartmentUser(HttpUser):
+    wait_time = between(0.3, 3.0)
+
     @task(10)
     def prediction(self):
         record = random.choice(dataset).copy()
-        self.client.post('/predict', json=record)
+        self.client.post('/invocations', json=record)
 
     @task(1)
     def prediction_bad_value(self):
         record = random.choice(dataset).copy()
         corrupt_key = random.choice(list(record.keys()))
         record[corrupt_key] = random.uniform(0, 100)
-        self.client.post('/predict', json=record)
+        self.client.post('/invocations', json=record)
