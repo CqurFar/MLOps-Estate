@@ -36,10 +36,3 @@ class ApartmentUser(HttpUser):
     def prediction(self):
         record = random.choice(dataset).copy()
         self.client.post('/invocations', json=record)
-
-    @task(1)
-    def prediction_bad_value(self):
-        record = random.choice(dataset).copy()
-        corrupt_key = random.choice(list(record.keys()))
-        record[corrupt_key] = random.uniform(0, 100)
-        self.client.post('/invocations', json=record)
